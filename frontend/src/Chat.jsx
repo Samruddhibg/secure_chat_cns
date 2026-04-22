@@ -14,7 +14,7 @@ const Chat = ({ user, onLogout }) => {
 
   // Initialize socket connection
   useEffect(() => {
-    const newSocket = io('http://localhost:3001');
+    const newSocket = io(`http://${window.location.hostname}:3001`);
 
     newSocket.on('connect', async () => {
       console.log('Connected to WebSocket server');
